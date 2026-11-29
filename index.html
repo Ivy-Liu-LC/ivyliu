@@ -4,297 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ivy Liu</title>
-    <meta name="description" content="Ivy Liu: curious builder and biomedical engineering student in Hong Kong. Photography, nature, dance, books, and making things that help people." />
+    <meta name="description" content="Ivy Liu, from Hong Kong. Photography, nature, yoga, books, volunteering, and making things that help people." />
     <meta property="og:title" content="Ivy Liu" />
-    <meta property="og:description" content="Curious builder from Hong Kong. Photography, nature, dance, books, and making things that help people." />
+    <meta property="og:description" content="From Hong Kong, currently in the USA. Photography, nature, yoga, books, volunteering, and making things that help people." />
     <meta property="og:image" content="https://i.imgur.com/jcz5GNA.jpeg" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <style>
-        :root {
-            --ink: #111;
-            --muted: #666;
-            --faint: #bbb;
-            --line: #e6e6e6;
-            --link: #0000ee;
-            --green: #0a7d2c;
-            --mark: #ffff00;
-            --soft: #ffffcc;
-            --card: #fafafa;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: #fff;
-            color: var(--ink);
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 15px;
-            line-height: 1.75;
-            padding: 40px 20px 30px;
-        }
-
-        .container { max-width: 760px; margin: 0 auto; }
-
-        a { color: var(--link); text-decoration: none; }
-        a:hover { background: var(--mark); text-decoration: underline; text-underline-offset: 2px; }
-
-        /* ── header ── */
-        header {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-            border-bottom: 2px solid var(--ink);
-            padding-bottom: 20px;
-            margin-bottom: 18px;
-        }
-
-        .avatar {
-            width: 104px;
-            height: 104px;
-            object-fit: cover;
-            border: 2px solid var(--ink);
-            flex-shrink: 0;
-        }
-
-        h1 { font-size: 28px; letter-spacing: -0.5px; line-height: 1.2; }
-        h1 .alt { font-size: 15px; font-weight: 400; color: var(--muted); }
-
-        .role { margin-top: 6px; }
-        .meta { color: var(--muted); font-size: 13px; }
-
-        .cursor {
-            display: inline-block;
-            width: 8px;
-            height: 1em;
-            background: var(--ink);
-            vertical-align: text-bottom;
-            margin-left: 2px;
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-
-        /* ── file-tree nav ── */
-        nav.tree {
-            white-space: pre;
-            line-height: 1.8;
-            margin-bottom: 36px;
-            overflow-x: auto;
-        }
-        nav.tree .root { background: var(--soft); padding: 0 2px; }
-        nav.tree a { color: var(--green); }
-
-        /* ── sections ── */
-        section { margin-bottom: 40px; scroll-margin-top: 20px; }
-
-        h2 {
-            font-size: 17px;
-            margin-bottom: 14px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--line);
-        }
-        h2::before { content: "$ "; color: var(--green); }
-
-        p { margin-bottom: 12px; }
-
-        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-        .tag {
-            border: 1px solid var(--ink);
-            padding: 1px 10px;
-            font-size: 13px;
-        }
-
-        /* ── project cards ── */
-        .card {
-            border: 1px solid var(--ink);
-            background: var(--card);
-            padding: 16px 18px;
-            margin-bottom: 16px;
-            box-shadow: 4px 4px 0 var(--ink);
-        }
-        .card-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 4px 12px;
-            margin-bottom: 6px;
-        }
-        .card h3 { font-size: 16px; }
-        .badge {
-            background: var(--mark);
-            border: 1px solid var(--ink);
-            font-size: 12px;
-            padding: 0 6px;
-            font-weight: 700;
-        }
-        .card .what { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
-        .card p { font-size: 14px; margin-bottom: 8px; }
-        .card .links { font-size: 13px; }
-
-        ul.plain { list-style: none; }
-        ul.plain li { padding-left: 18px; position: relative; margin-bottom: 6px; }
-        ul.plain li::before { content: "✦"; position: absolute; left: 0; color: var(--green); }
-
-        .book { margin-bottom: 10px; }
-        .book .month { color: var(--muted); font-size: 13px; }
-        .book .by { color: var(--muted); font-size: 13px; }
-
-        .goal { margin-bottom: 14px; }
-        .streak { color: var(--green); white-space: nowrap; }
-        .log { border-left: 1px dashed var(--faint); padding-left: 14px; margin-bottom: 18px; }
-        .log .month { color: var(--muted); font-size: 13px; margin-top: 10px; }
-        .log .month:first-child { margin-top: 0; }
-        .log ul { list-style: none; }
-        .log li { margin-bottom: 2px; }
-        .log li[lang="zh-Hant"] em { font-style: normal; }
-        .log .by { color: var(--muted); font-size: 13px; }
-
-        blockquote {
-            font-style: italic;
-            color: #444;
-            border-left: 3px solid var(--ink);
-            padding-left: 14px;
-        }
-
-        dl.contact { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; }
-        dl.contact dt { font-weight: 700; }
-
-        footer {
-            margin-top: 50px;
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
-            text-align: center;
-            font-size: 12px;
-            color: var(--faint);
-        }
-
-        @media (max-width: 640px) {
-            body { padding: 22px 16px; font-size: 14px; }
-            header { gap: 16px; }
-            .avatar { width: 80px; height: 80px; }
-            h1 { font-size: 22px; }
-            nav.tree { font-size: 13px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .cursor { animation: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="container">
 
-    <header>
-        <img class="avatar" src="https://i.imgur.com/jcz5GNA.jpeg" alt="Portrait of Ivy Liu" />
+<div class="container wide">
+
+    <div class="home-head">
         <div>
-            <h1>Ivy Liu<span class="cursor" aria-hidden="true"></span></h1>
-            <div class="meta">Hong Kong · currently in the USA</div>
+            <div class="title">Ivy Liu</div>
+            <div class="subtitle">Hong Kong · currently in the USA</div>
         </div>
-    </header>
+    </div>
 
-    <nav class="tree" aria-label="Sections"><span class="root">~/ivy</span>
-├── <a href="#whoami">whoami</a>
-├── <a href="#off-hours">off_hours/</a>
-├── <a href="#reading">reading_log</a>
-├── <a href="#giving-back">giving_back</a>
-├── <a href="#building">things_i_build</a>
-└── <a href="#contact">say_hi</a></nav>
+<nav class="tree" aria-label="Pages"><span class="highlight">~/ivy's little world</span>
+├── <a class="folder" href="about.html">about_me</a>
+│   └── <a class="file" href="about.html">intro.txt</a>
+├── <a class="folder" href="off_hours.html">off_hours</a>
+│   └── <a class="file" href="off_hours.html">hobbies.txt</a>
+├── <a class="folder" href="reading_log.html">reading_log</a>
+│   └── <a class="file" href="reading_log.html">books.txt</a>
+├── <a class="folder" href="giving_back.html">giving_back</a>
+│   └── <a class="file" href="giving_back.html">volunteering.txt</a>
+├── <a class="folder" href="things_i_build.html">things_i_build</a>
+│   └── <a class="file" href="things_i_build.html">projects.txt</a>
+└── <a class="folder" href="contact.html">contact</a>
+    └── <a class="file" href="contact.html">contact.txt</a></nav>
 
-    <section id="whoami">
-        <h2>whoami</h2>
-        <p>Hi, I'm Ivy. Born and raised in Hong Kong, a city of mountains, sea and neon that made me endlessly curious.</p>
-        <p>I study biomedical engineering, and I like being where science, people and new ideas meet. Outside of class I'm usually behind a camera, out in nature, on a yoga mat, or lost in a good book.</p>
-        <p>Friends describe me as:</p>
-        <div class="tags">
-            <span class="tag">amiable</span>
-            <span class="tag">optimistic</span>
-            <span class="tag">persevering</span>
-        </div>
-    </section>
-
-    <section id="off-hours">
-        <h2>ls off_hours/</h2>
-        <ul class="plain">
-            <li><strong>photography</strong> · catching light and small moments. 📸 One of my photos is on display at my home university and at Hong Kong International Airport Terminal 2. More on <a href="https://vsco.co/ivyliulittlespace/gallery" target="_blank" rel="noopener noreferrer">VSCO</a>.</li>
-            <li><strong>nature</strong> · hikes, sea views and anywhere green. Favourites: Utah's national parks and Po Pin Chau in Hong Kong.</li>
-            <li><strong>yoga</strong> · how I unwind and recharge. Earned my 200-hour Yoga Teacher Training Certificate in 2026 (<a href="https://www.anahatayoga.com.hk/" target="_blank" rel="noopener noreferrer">Anahata Yoga</a>, Yoga Alliance registered).</li>
-            <li><strong>art &amp; philosophy</strong> · asking big questions, slowly.</li>
-            <li><strong>badminton</strong> · fast, social and good for clearing my head.</li>
-            <li><strong>exploring</strong> · new places, new people, and a little courage each time. Current location: USA.</li>
-            <li><strong>giving back</strong> · see <a href="#giving-back">giving_back</a> below.</li>
-        </ul>
-    </section>
-
-    <section id="reading">
-        <h2>cat reading_log</h2>
-        <p class="goal">goal: at least one book a month <span class="streak">[■■■■■■] 6 months in a row</span></p>
-        <div class="log">
-            <div class="month">✦ Nov 2026</div>
-            <ul>
-                <li><em>The Concise Laws of Human Nature</em> <span class="by">— Robert Greene</span></li>
-                <li><em>On Liberty, Utilitarianism and Other Essays</em> <span class="by">— John Stuart Mill</span></li>
-            </ul>
-            <div class="month">✦ Oct 2026</div>
-            <ul>
-                <li><em>Second Treatise of Government and A Letter Concerning Toleration</em> <span class="by">— John Locke</span></li>
-            </ul>
-            <div class="month">✦ Sep 2026</div>
-            <ul>
-                <li><em>Four Texts on Socrates</em> <span class="by">— Plato &amp; Aristophanes</span></li>
-                <li><em>The Oedipus Cycle</em> <span class="by">— Sophocles</span></li>
-            </ul>
-            <div class="month">✦ Aug 2026</div>
-            <ul>
-                <li lang="zh-Hant"><em>家鎖：華人家庭這個巨獸</em> <span class="by">— 譚蕙芸</span></li>
-                <li lang="zh-Hant"><em>孤獨管理</em> <span class="by">— 王浩一</span></li>
-            </ul>
-            <div class="month">✦ Jul 2026</div>
-            <ul>
-                <li><em>Influence, New and Expanded</em> <span class="by">— Robert B. Cialdini</span></li>
-            </ul>
-            <div class="month">✦ Jun 2026</div>
-            <ul>
-                <li><em>Poor Charlie's Almanack</em> <span class="by">— Charles T. Munger</span></li>
-            </ul>
-        </div>
-        <blockquote>"You are the captain of your soul and the master of your fate. Life comes from you, not at you."</blockquote>
-    </section>
-
-    <section id="giving-back">
-        <h2>cat giving_back</h2>
-        <ul class="plain">
-            <li><strong>Engineers Without Borders HK</strong> · since 2023. Vice President of its Global Citizenship Program Alumni Association. Helped build a rainwater collection system in Kuala Lumpur, and joined a beach revitalisation project at Kuk Po with the village head.</li>
-            <li><strong>Mentor, A.I. in App Inventor Bootcamp</strong> · Melo Junior, since 2023. Helping kids build their first AI apps.</li>
-            <li><strong>Forum Ambassador</strong> · Hong Kong Laureate Forum, 2023.</li>
-            <li><strong>Vice President</strong> · IMechE Student Chapter, CityU, 2023.</li>
-        </ul>
-    </section>
-
-    <section id="building">
-        <h2>cat things_i_build</h2>
-        <p>I love making things that could help people feel better, using code, CAD, lab work and data.</p>
-        <ul class="plain">
-            <li>🏆 1st place at a weekend hackathon, as the team's biomedical engineer.</li>
-            <li>Working with friends on an early-stage digital health idea.</li>
-            <li>Student life at CityU: hall cabinet and college ambassador.</li>
-        </ul>
-    </section>
-
-    <section id="contact">
-        <h2>say_hi</h2>
-        <dl class="contact">
-            <dt>email</dt>
-            <dd><a href="mailto:ivyliu.lcc@gmail.com">ivyliu.lcc@gmail.com</a></dd>
-            <dt>linkedin</dt>
-            <dd><a href="https://www.linkedin.com/in/ivy-l-276648240/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ivy-l-276648240</a></dd>
-        </dl>
-    </section>
-
-    <footer>thanks for visiting. ✦</footer>
+    <div class="footer">
+        thanks for visiting. ✦
+    </div>
 
 </div>
 </body>

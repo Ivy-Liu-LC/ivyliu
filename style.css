@@ -1,0 +1,87 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    line-height: 1.8;
+    padding: 30px 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container { max-width: 700px; width: 100%; }
+.container.wide { max-width: 900px; }
+
+a { color: #0000ee; text-decoration: underline; }
+a:hover { background: #ffff00; }
+
+/* ── home ── */
+.home-head { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; border-bottom: 2px solid #000; padding-bottom: 14px; }
+.avatar { width: 84px; height: 84px; object-fit: cover; border: 2px solid #000; flex-shrink: 0; }
+.title { font-weight: 700; font-size: 28px; letter-spacing: -0.5px; line-height: 1.3; }
+.subtitle { color: #333; font-size: 14px; }
+
+.tree { white-space: pre; font-size: 16px; line-height: 1.8; overflow-x: auto; margin-bottom: 30px; }
+.tree a { text-decoration: none; }
+.tree .folder { color: #0000ee; font-weight: 500; }
+.tree .file { color: #008000; }
+.tree .folder:hover { background: #ffff00; text-decoration: underline; text-decoration-color: #0000ee; text-underline-offset: 2px; }
+.tree .file:hover { background: #ffff00; text-decoration: underline; text-decoration-color: #008000; text-underline-offset: 2px; }
+.tree .highlight { background: #ffffcc; padding: 0 2px; }
+
+/* ── inner pages ── */
+.back-link { display: inline-block; margin-bottom: 24px; color: #0000ee; text-decoration: none; font-weight: 500; }
+.back-link:hover { background: #ffff00; text-decoration: underline; }
+
+.page-title { font-weight: 700; font-size: 22px; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+
+.content { font-size: 14px; line-height: 1.9; }
+.content p { margin-bottom: 14px; }
+
+.photo { margin: 12px auto 18px; display: block; max-width: 35%; }
+.photo img { width: 100%; height: auto; display: block; }
+
+.quote { margin-top: 18px; padding-top: 14px; border-top: 1px solid #eee; font-style: italic; color: #555; font-size: 13px; }
+
+.list { list-style: none; }
+.list li { padding-left: 20px; position: relative; margin-bottom: 12px; }
+.list li::before { content: "✦"; position: absolute; left: 0; color: #008000; }
+
+.goal { margin-bottom: 16px; }
+.streak { color: #008000; white-space: nowrap; }
+.month { color: #666; font-size: 13px; margin-top: 14px; }
+.month:first-of-type { margin-top: 0; }
+.book { margin-left: 16px; }
+.by { color: #666; font-size: 13px; }
+.book[lang="zh-Hant"] em { font-style: normal; }
+
+dl.contact { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
+dl.contact dt { font-weight: 700; }
+
+.under-construction { color: #666; }
+
+.footer { margin-top: 40px; padding-top: 20px; font-size: 12px; color: #bbb; text-align: center; border-top: 1px solid #eee; }
+
+.cursor-blink { display: inline-block; width: 2px; height: 14px; background: #000; animation: blink 0.7s step-end infinite; vertical-align: text-bottom; margin-left: 1px; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+@media (max-width: 640px) {
+    body { padding: 16px; font-size: 14px; }
+    .tree { font-size: 14px; }
+    .title { font-size: 22px; }
+    .avatar { width: 64px; height: 64px; }
+    .photo { max-width: 55%; }
+    .page-title { font-size: 20px; }
+    .content { font-size: 13px; }
+}
+@media (max-width: 390px) {
+    body { padding: 10px; font-size: 13px; }
+    .tree { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cursor-blink { animation: none; }
+}
