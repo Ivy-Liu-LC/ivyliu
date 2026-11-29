@@ -142,6 +142,16 @@
         .book .month { color: var(--muted); font-size: 13px; }
         .book .by { color: var(--muted); font-size: 13px; }
 
+        .goal { margin-bottom: 14px; }
+        .streak { color: var(--green); white-space: nowrap; }
+        .log { border-left: 1px dashed var(--faint); padding-left: 14px; margin-bottom: 18px; }
+        .log .month { color: var(--muted); font-size: 13px; margin-top: 10px; }
+        .log .month:first-child { margin-top: 0; }
+        .log ul { list-style: none; }
+        .log li { margin-bottom: 2px; }
+        .log li[lang="zh-Hant"] em { font-style: normal; }
+        .log .by { color: var(--muted); font-size: 13px; }
+
         blockquote {
             font-style: italic;
             color: #444;
@@ -189,7 +199,7 @@
     <nav class="tree" aria-label="Sections"><span class="root">~/ivy</span>
 ├── <a href="#whoami">whoami</a>
 ├── <a href="#off-hours">off_hours/</a>
-├── <a href="#reading">reading_now</a>
+├── <a href="#reading">reading_log</a>
 ├── <a href="#building">things_i_build</a>
 └── <a href="#contact">say_hi</a></nav>
 
@@ -219,14 +229,36 @@
     </section>
 
     <section id="reading">
-        <h2>cat reading_now</h2>
-        <div class="book">
-            <div class="month">✦ July 2026</div>
-            <div><em>Influence, New and Expanded</em> <span class="by">— Robert B. Cialdini</span></div>
-        </div>
-        <div class="book">
-            <div class="month">✦ June 2026</div>
-            <div><em>Poor Charlie's Almanack</em> <span class="by">— Charles T. Munger</span></div>
+        <h2>cat reading_log</h2>
+        <p class="goal">goal: at least one book a month <span class="streak">[■■■■■■] 6 months in a row</span></p>
+        <div class="log">
+            <div class="month">✦ Nov 2026</div>
+            <ul>
+                <li><em>The Concise Laws of Human Nature</em> <span class="by">— Robert Greene</span></li>
+                <li><em>On Liberty, Utilitarianism and Other Essays</em> <span class="by">— John Stuart Mill</span></li>
+            </ul>
+            <div class="month">✦ Oct 2026</div>
+            <ul>
+                <li><em>Second Treatise of Government and A Letter Concerning Toleration</em> <span class="by">— John Locke</span></li>
+            </ul>
+            <div class="month">✦ Sep 2026</div>
+            <ul>
+                <li><em>Four Texts on Socrates</em> <span class="by">— Plato &amp; Aristophanes</span></li>
+                <li><em>The Oedipus Cycle</em> <span class="by">— Sophocles</span></li>
+            </ul>
+            <div class="month">✦ Aug 2026</div>
+            <ul>
+                <li lang="zh-Hant"><em>家鎖：華人家庭這個巨獸</em> <span class="by">— 譚蕙芸</span></li>
+                <li lang="zh-Hant"><em>孤獨管理</em> <span class="by">— 王浩一</span></li>
+            </ul>
+            <div class="month">✦ Jul 2026</div>
+            <ul>
+                <li><em>Influence, New and Expanded</em> <span class="by">— Robert B. Cialdini</span></li>
+            </ul>
+            <div class="month">✦ Jun 2026</div>
+            <ul>
+                <li><em>Poor Charlie's Almanack</em> <span class="by">— Charles T. Munger</span></li>
+            </ul>
         </div>
         <blockquote>"You are the captain of your soul and the master of your fate. Life comes from you, not at you."</blockquote>
     </section>
