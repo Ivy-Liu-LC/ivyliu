@@ -3,147 +3,296 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ivy Liu</title>
+    <title>Ivy Liu · Biomedical Engineer &amp; Technologist</title>
+    <meta name="description" content="Ivy Liu, biomedical engineer and technologist in Hong Kong. Co-Founder &amp; COO at Healware. Building at the intersection of healthcare, AI and engineering." />
+    <meta property="og:title" content="Ivy Liu · Biomedical Engineer &amp; Technologist" />
+    <meta property="og:description" content="Co-Founder &amp; COO at Healware. Hackathon winner. Building at the intersection of healthcare, AI and engineering." />
+    <meta property="og:image" content="https://i.imgur.com/jcz5GNA.jpeg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink: #111;
+            --muted: #666;
+            --faint: #bbb;
+            --line: #e6e6e6;
+            --link: #0000ee;
+            --green: #0a7d2c;
+            --mark: #ffff00;
+            --soft: #ffffcc;
+            --card: #fafafa;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background: #ffffff;
-            color: #000000;
+            background: #fff;
+            color: var(--ink);
             font-family: 'Courier New', Courier, monospace;
-            font-size: 16px;
-            line-height: 1.6;
-            padding: 30px 20px;
-            min-height: 100vh;
+            font-size: 15px;
+            line-height: 1.75;
+            padding: 40px 20px 30px;
+        }
+
+        .container { max-width: 760px; margin: 0 auto; }
+
+        a { color: var(--link); text-decoration: none; }
+        a:hover { background: var(--mark); text-decoration: underline; text-underline-offset: 2px; }
+
+        /* ── header ── */
+        header {
             display: flex;
-            justify-content: center;
-            align-items: flex-start;
+            gap: 24px;
+            align-items: center;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 20px;
+            margin-bottom: 18px;
         }
 
-        .container {
-            max-width: 900px;
-            width: 100%;
+        .avatar {
+            width: 104px;
+            height: 104px;
+            object-fit: cover;
+            border: 2px solid var(--ink);
+            flex-shrink: 0;
         }
 
-        .title {
-            font-weight: 700;
-            font-size: 28px;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
+        h1 { font-size: 28px; letter-spacing: -0.5px; line-height: 1.2; }
+        h1 .alt { font-size: 15px; font-weight: 400; color: var(--muted); }
 
-        .subtitle {
-            color: #333;
-            font-size: 16px;
-            margin-bottom: 24px;
-            border-bottom: 2px solid #000;
-            padding-bottom: 12px;
-        }
+        .role { margin-top: 6px; }
+        .meta { color: var(--muted); font-size: 13px; }
 
-        .tree {
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1em;
+            background: var(--ink);
+            vertical-align: text-bottom;
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ── file-tree nav ── */
+        nav.tree {
             white-space: pre;
-            font-family: inherit;
-            font-size: 16px;
             line-height: 1.8;
+            margin-bottom: 36px;
             overflow-x: auto;
-            margin-bottom: 30px;
+        }
+        nav.tree .root { background: var(--soft); padding: 0 2px; }
+        nav.tree a { color: var(--green); }
+
+        /* ── sections ── */
+        section { margin-bottom: 40px; scroll-margin-top: 20px; }
+
+        h2 {
+            font-size: 17px;
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--line);
+        }
+        h2::before { content: "$ "; color: var(--green); }
+
+        p { margin-bottom: 12px; }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+        .tag {
+            border: 1px solid var(--ink);
+            padding: 1px 10px;
+            font-size: 13px;
         }
 
-        .tree .folder {
-            color: #0000ee;
-            text-decoration: none;
-            font-weight: 500;
+        /* ── project cards ── */
+        .card {
+            border: 1px solid var(--ink);
+            background: var(--card);
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            box-shadow: 4px 4px 0 var(--ink);
         }
-
-        .tree .folder:hover {
-            background: #ffff00;
-            text-decoration: underline;
-            text-decoration-color: #0000ee;
-            text-underline-offset: 2px;
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            margin-bottom: 6px;
         }
-
-        .tree a {
-            color: #008000;
-            text-decoration: none;
-        }
-
-        .tree a:hover {
-            background: #ffff00;
-            text-decoration: underline;
-            text-decoration-color: #008000;
-            text-underline-offset: 2px;
-        }
-
-        .tree .highlight {
-            background: #ffffcc;
-            padding: 0 2px;
-        }
-
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
+        .card h3 { font-size: 16px; }
+        .badge {
+            background: var(--mark);
+            border: 1px solid var(--ink);
             font-size: 12px;
-            color: #bbb;
+            padding: 0 6px;
+            font-weight: 700;
+        }
+        .card .what { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+        .card p { font-size: 14px; margin-bottom: 8px; }
+        .card .links { font-size: 13px; }
+
+        ul.plain { list-style: none; }
+        ul.plain li { padding-left: 18px; position: relative; margin-bottom: 6px; }
+        ul.plain li::before { content: "✦"; position: absolute; left: 0; color: var(--green); }
+
+        .book { margin-bottom: 10px; }
+        .book .month { color: var(--muted); font-size: 13px; }
+        .book .by { color: var(--muted); font-size: 13px; }
+
+        blockquote {
+            font-style: italic;
+            color: #444;
+            border-left: 3px solid var(--ink);
+            padding-left: 14px;
+        }
+
+        dl.contact { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; }
+        dl.contact dt { font-weight: 700; }
+
+        footer {
+            margin-top: 50px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
             text-align: center;
+            font-size: 12px;
+            color: var(--faint);
         }
 
         @media (max-width: 640px) {
-            body {
-                padding: 16px;
-                font-size: 14px;
-            }
-            .tree {
-                font-size: 14px;
-                white-space: pre-wrap;
-                word-break: break-word;
-            }
-            .title {
-                font-size: 22px;
-            }
+            body { padding: 22px 16px; font-size: 14px; }
+            header { gap: 16px; }
+            .avatar { width: 80px; height: 80px; }
+            h1 { font-size: 22px; }
+            nav.tree { font-size: 13px; }
         }
 
-        @media (max-width: 390px) {
-            body {
-                padding: 10px;
-                font-size: 13px;
-            }
-            .tree {
-                font-size: 13px;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .cursor { animation: none; }
         }
     </style>
 </head>
 <body>
-
 <div class="container">
 
-    <!-- HEADER -->
-    <div class="title">Ivy Liu</div>
+    <header>
+        <img class="avatar" src="https://i.imgur.com/jcz5GNA.jpeg" alt="Portrait of Ivy Liu" />
+        <div>
+            <h1>Ivy Liu <span class="alt">Liu Cheuk Chi</span><span class="cursor" aria-hidden="true"></span></h1>
+            <div class="role">Biomedical Engineer &amp; Technologist</div>
+            <div class="meta">Co-Founder &amp; COO at Healware · Hong Kong</div>
+        </div>
+    </header>
 
-    <!-- TREE VIEW -->
-<div class="tree">
-    <span class="highlight">~/ivy's little world</span>
-    ├── <a class="folder" href="about.html">about_me</a>
-    │   └── <a href="about.html">intro.txt</a>
-    ├── <a class="folder" href="photos.html">photos</a>
-    │   └── <a href="photos.html">gallery.txt</a>
-    ├── <a class="folder" href="monthly_suggestions.html">monthly_suggestions</a>
-    │   └── <a href="monthly_suggestions.html">book.txt</a>
-    ├── <a class="folder" href="solo_trips.html">solo_trips</a>
-    │   └── <a href="solo_trips.html">osaka.txt</a>
-    └── <a class="folder" href="contact.html">contact</a>
-        └── <a href="contact.html">contact.txt</a>
+    <nav class="tree" aria-label="Sections"><span class="root">~/ivy</span>
+├── <a href="#whoami">whoami</a>
+├── <a href="#projects">projects/</a>
+├── <a href="#education">education</a>
+├── <a href="#skills">skills</a>
+├── <a href="#cares">what_i_care_about</a>
+├── <a href="#reading">reading_now</a>
+└── <a href="#contact">contact</a></nav>
+
+    <section id="whoami">
+        <h2>whoami</h2>
+        <p>I'm a Biomedical Engineering student at City University of Hong Kong, working where healthcare meets technology. I like turning lab knowledge into tools that clinicians and patients can actually use.</p>
+        <p>Right now that means co-founding Healware, an AI drug safety start-up, and building at hackathons, where our team recently took first place.</p>
+        <p>Friends describe me as:</p>
+        <div class="tags">
+            <span class="tag">amiable</span>
+            <span class="tag">optimistic</span>
+            <span class="tag">persevering</span>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>ls projects/</h2>
+
+        <article class="card">
+            <div class="card-head">
+                <h3>NeoLiver Scout</h3>
+                <span class="badge">🏆 1st place</span>
+            </div>
+            <div class="what">Sundai Club hackathon · Nov 2026 · role: biomedical engineer</div>
+            <p>Built over one weekend with my team, and awarded first place. I led the biomedical side of the project.</p>
+            <div class="links"><a href="https://www.sundai.club/projects/2fea7fd9-9fde-4fd4-9e56-df803d8ec4fe" target="_blank" rel="noopener noreferrer">view project →</a></div>
+        </article>
+
+        <article class="card">
+            <div class="card-head">
+                <h3>Healware</h3>
+                <span class="badge">Co-Founder &amp; COO</span>
+            </div>
+            <div class="what">AI drug safety start-up · London-based</div>
+            <p>Healware predicts drug allergy risk before a prescription is written. It reads molecular structures to flag likely cross-allergies between similar drugs, gives clinicians an explainable risk score, and suggests safer alternatives.</p>
+            <p>As Co-Founder and COO, I lead operations and help bring the product to clinics and pilot partners.</p>
+            <div class="links"><a href="https://healware.net/" target="_blank" rel="noopener noreferrer">healware.net →</a></div>
+        </article>
+    </section>
+
+    <section id="education">
+        <h2>cat education</h2>
+        <p><strong>City University of Hong Kong</strong><br />Bachelor of Engineering, Biomedical Engineering</p>
+        <ul class="plain">
+            <li>Vice-Chief Executive Officer, Hall Residence Cabinet, Jockey Club Academy Hall 4 (2023/24)</li>
+            <li>College Ambassador Programme (2023/24)</li>
+            <li>IMechE Student Chapter, CityU</li>
+            <li>Badminton Club</li>
+        </ul>
+    </section>
+
+    <section id="skills">
+        <h2>cat skills</h2>
+        <div class="tags">
+            <span class="tag">code</span>
+            <span class="tag">CAD</span>
+            <span class="tag">lab work</span>
+            <span class="tag">data analysis</span>
+            <span class="tag">product &amp; operations</span>
+            <span class="tag">mentoring</span>
+        </div>
+    </section>
+
+    <section id="cares">
+        <h2>cat what_i_care_about</h2>
+        <ul class="plain">
+            <li><strong>Safer care.</strong> Using AI and engineering to catch problems before they reach patients.</li>
+            <li><strong>Building, not just studying.</strong> Hackathons, prototypes and start-ups are how I learn fastest.</li>
+            <li><strong>Community.</strong> Mentoring and volunteering, because good ideas spread through people.</li>
+            <li><strong>Curiosity beyond the lab.</strong> Photography, nature, art, philosophy, music and dance. Some of my photos live on <a href="https://vsco.co/ivyliulittlespace/gallery" target="_blank" rel="noopener noreferrer">VSCO</a>.</li>
+        </ul>
+    </section>
+
+    <section id="reading">
+        <h2>cat reading_now</h2>
+        <div class="book">
+            <div class="month">✦ July 2026</div>
+            <div><em>Influence, New and Expanded</em> <span class="by">— Robert B. Cialdini</span></div>
+        </div>
+        <div class="book">
+            <div class="month">✦ June 2026</div>
+            <div><em>Poor Charlie's Almanack</em> <span class="by">— Charles T. Munger</span></div>
+        </div>
+        <blockquote>"You are the captain of your soul and the master of your fate. Life comes from you, not at you."</blockquote>
+    </section>
+
+    <section id="contact">
+        <h2>contact</h2>
+        <dl class="contact">
+            <dt>email</dt>
+            <dd><a href="mailto:ivyliu.lcc@gmail.com">ivyliu.lcc@gmail.com</a></dd>
+            <dt>linkedin</dt>
+            <dd><a href="https://www.linkedin.com/in/ivy-l-276648240/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ivy-l-276648240</a></dd>
+            <dt>start-up</dt>
+            <dd><a href="https://healware.net/" target="_blank" rel="noopener noreferrer">healware.net</a></dd>
+        </dl>
+    </section>
+
+    <footer>thanks for visiting. ✦</footer>
+
 </div>
-    <!-- FOOTER -->
-    <div class="footer">
-        thanks for visiting. ✦
-    </div>
-
-</div>
-
 </body>
 </html>
