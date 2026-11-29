@@ -2,11 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=index.html#whoami" />
-    <link rel="canonical" href="index.html#whoami" />
-    <title>Ivy Liu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ivy Liu · about</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <p>This page has moved. <a href="index.html#whoami">Go to Ivy Liu's homepage</a>.</p>
+
+<div class="container">
+
+    <a class="back-link" href="index.html">← ..</a>
+
+    <div class="page-title">about_me / intro.txt</div>
+
+    <div class="photo">
+        <img src="https://i.imgur.com/jcz5GNA.jpeg" alt="Portrait of Ivy Liu" />
+    </div>
+
+    <div class="content" id="typewriter-content">
+        <p>Hi, I'm Ivy. Born and raised in Hong Kong, a city of mountains, sea and neon that made me endlessly curious.</p>
+        <p>I study biomedical engineering, and I like being where science, people and new ideas meet.</p>
+        <p>Outside of class I'm usually behind a camera, and I'm just as happy in front of one. You'll also find me out in nature, on a yoga mat, or lost in a good book.</p>
+        <div class="quote">Favourite quote: 'You are the captain of your soul and the master of your fate. Life comes from you, not at you. ✦'</div>
+    </div>
+
+
+<script>
+    (function () {
+        // Types the text out once, like a terminal. Without JavaScript the full text simply shows.
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var els = Array.prototype.slice.call(document.querySelectorAll('#typewriter-content p, #typewriter-content .quote'));
+        var texts = els.map(function (el) { var t = el.textContent; el.textContent = ''; return t; });
+        var cursor = document.createElement('span');
+        cursor.className = 'cursor-blink';
+        var line = 0, ch = 0;
+        function tick() {
+            if (line >= els.length) { cursor.remove(); return; }
+            if (ch < texts[line].length) {
+                els[line].textContent += texts[line].charAt(ch++);
+                els[line].appendChild(cursor);
+                setTimeout(tick, 12);
+            } else {
+                line++; ch = 0;
+                setTimeout(tick, 250);
+            }
+        }
+        tick();
+    })();
+</script>
+
+    <div class="footer">
+        thanks for visiting. ✦
+    </div>
+
+</div>
 </body>
 </html>
