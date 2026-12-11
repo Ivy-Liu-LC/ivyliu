@@ -57,6 +57,7 @@ a:hover { background: #ffff00; }
 .month:first-of-type { margin-top: 0; }
 .book { margin-left: 16px; }
 .by { color: #666; font-size: 13px; }
+.fav { margin-left: 32px; color: #666; font-size: 13px; }
 .book[lang="zh-Hant"] em { font-style: normal; }
 
 dl.contact { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
